@@ -152,5 +152,6 @@ Thumbs.db
 .env
 *.local
 
+# LLM Agent
 AGENTS.md
 _agents/

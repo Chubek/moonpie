@@ -1,0 +1,36 @@
+Moonpie Project Structure
+=========================
+
+moonpie/
+├── include/moonpie/          # Header-only library
+│   ├── parser/               # PEGTL-based Lua parser
+│   ├── static_tree/          # Compile-time AST (Brigand, frozen, CTRE)
+│   ├── runtime/              # VM implementation (tinyfsm, utfcpp)
+│   ├── codegen/              # Xbyak code generation
+│   ├── papermoon/            # AST passes (Mach7, boolinq, range-v3, pipes)
+│   ├── interop/              # FFI (refl-cpp, magic_enum, pfr) & S7 Scheme
+│   ├── stencils/             # ELFIO stencil loader
+│   ├── portable/             # Hedley.h portability macros
+│   └── vendor/               # Third-party libraries
+├── src/                      # Lua source files
+├── stencils/                 # C stencils for code injection
+├── mil/                      # MIL interface definitions
+├── batteries/                # Standard library extensions
+│   ├── http/                 # curl wrapper
+│   ├── json/                 # simdjson wrapper
+│   ├── simd/                 # simdette operations
+│   └── sharedlib/            # libltdl wrapper
+├── papermoon-passes/         # Custom optimization passes
+├── examples/                 # Example projects
+├── tests/                    # Unit and integration tests
+├── tools/                    # Ayda, moonpie-igen, moonpie-disasm
+├── docs/                     # Documentation (AGENTS.md)
+├── scripts/                  # Build and installation scripts
+├── QaMR.yaml                 # Project configuration
+└── CMakeLists.txt            # Build system
+
+Key Files:
+- include/moonpie/moonpie.hpp     # Main header
+- include/moonpie/portable/hedley.h  # Portability macros
+- QaMR.yaml                       # Project configuration
+- docs/AGENTS.md                  # Comprehensive documentation
