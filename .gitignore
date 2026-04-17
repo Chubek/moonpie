@@ -155,3 +155,5 @@ Thumbs.db
 # LLM Agent
 AGENTS.md
 _agents/
+IMPLEMENTATION_PLAN.md
+PROJECT_STRUCTURE.md
