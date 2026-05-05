@@ -1,5 +1,12 @@
 # Compile stencils to object files
-add_library(stencils OBJECT custom_ops.c)
+add_library(stencils OBJECT
+    custom_ops.c
+    dyncall.c
+    serialize.c
+    ffi-library.c
+    syscall.c
+    process.c
+)
 set_target_properties(stencils PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     C_STANDARD 11

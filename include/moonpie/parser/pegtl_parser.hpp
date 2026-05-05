@@ -1,15 +1,20 @@
 #pragma once
 
-#include <tao/pegtl.hpp>
+#include <memory>
+#include <stdexcept>
+#include <string>
 #include "../static_tree/ast.hpp"
 
 namespace moonpie::parser {
 
-using namespace tao::pegtl;
+class ParseError : public std::runtime_error {
+public:
+    explicit ParseError(const std::string& message)
+        : std::runtime_error(message) {}
+};
 
-// Lua grammar rules
-struct lua_grammar : seq</* ... */> {};
-
-ASTNode* parse(const std::string& source);
+std::unique_ptr<ProgramNode> parse(const std::string& source);
 
 } // namespace moonpie::parser
+
+#include "pegtl_parser_impl.hpp"
